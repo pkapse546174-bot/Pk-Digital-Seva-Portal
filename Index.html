@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PK Digital Seva Portal - Hingoli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background: #f4f7fb; color: #333; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        
+        header { background: linear-gradient(135deg, #0d6efd, #084298); color: white; text-align: center; padding: 35px 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        header h1 { font-size: 2.2rem; margin-bottom: 5px; }
+        
+        .notice-board { background: #fff3cd; border-bottom: 2px solid #ffeeba; color: #856404; padding: 10px; display: flex; align-items: center; font-weight: bold; font-size: 1rem; }
+        .notice-badge { background: #dc3545; color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; margin-right: 15px; white-space: nowrap; }
+
+        .hero { background: white; padding: 30px 20px; text-align: center; margin: 20px auto; max-width: 1100px; width: 90%; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .hero h2 { color: #084298; font-size: 1.6rem; margin-bottom: 8px; }
+
+        .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; padding: 15px; max-width: 1200px; width: 100%; margin: 0 auto; }
+        .card { background: white; padding: 25px 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border-top: 5px solid #0d6efd; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-header { text-align: center; margin-bottom: 15px; }
+        .card i { font-size: 2.2rem; color: #0d6efd; margin-bottom: 10px; }
+        .card h3 { font-size: 1.3rem; color: #222; }
+
+        /* स्मूथ बटन डिझाईन */
+        .open-btn { background: #f1f5f9; color: #334155; padding: 12px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid #cbd5e1; width: 100%; margin-bottom: 10px; transition: all 0.2s; }
+        .open-btn:hover { background: #e2e8f0; color: #0d6efd; border-color: #0d6efd; }
+        .open-btn.active { background: #e7f1ff; color: #0d6efd; border-color: #0d6efd; }
+        .open-btn i.arrow-icon { transition: transform 0.3s; }
+        .open-btn.active i.arrow-icon { transform: rotate(180deg); }
+
+        /* डॉक्युमेंट लिस्ट बॉक्स */
+        .docs-list { display: none; background: #f8fafc; padding: 15px; margin-bottom: 15px; border-radius: 8px; border: 1px dashed #cbd5e1; text-align: left; }
+        .docs-list.active { display: block !important; }
+        
+        .category-title { font-size: 0.95rem; color: #084298; font-weight: bold; margin-top: 10px; margin-bottom: 5px; border-bottom: 1px solid #e2e8f0; }
+        .docs-list ul { list-style: none; padding-left: 5px; }
+        .docs-list li { font-size: 0.88rem; color: #334155; margin: 6px 0; display: flex; gap: 6px; }
+        .docs-list li::before { content: "•"; color: #dc3545; font-weight: bold; }
+        
+        .info-note { background: #fff3cd; border-left: 4px solid #ffc107; color: #664d03; padding: 8px; border-radius: 6px; font-size: 0.85rem; margin-top: 10px; }
+
+        .apply-btn { display: block; text-align: center; padding: 12px; background: #e7f1ff; color: #0d6efd; text-decoration: none; border-radius: 25px; font-weight: bold; font-size: 0.95rem; margin-top: auto; transition: all 0.2s; }
+        .card:hover .apply-btn { background: #0d6efd; color: white; }
+
+        .contact { background: white; max-width: 500px; width: 90%; margin: 30px auto; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; }
+        .contact h2 { color: #084298; margin-bottom: 15px; }
+        .contact p { margin: 10px 0; font-size: 1.1rem; }
+        .contact a { color: #333; text-decoration: none; font-weight: 500; }
+        .contact a:hover { color: #0d6efd; }
+
+        footer { background: #084298; color: white; text-align: center; padding: 20px; font-size: 0.9 id="year"; margin-top: auto; }
+        .whatsapp { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; padding: 12px 25px; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 10px rgba(37,211,102,0.3); display: flex; align-items: center; gap: 8px; z-index: 1000; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>PK Digital Seva Portal</h1>
+    <p>ऑनलाइन सेवा केंद्र</p>
+</header>
+
+<div class="notice-board">
+    <span class="notice-badge">नवीन अपडेट</span>
+    <marquee scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();">
+        🔥 ITI Admission 2026 ऑनलाईन नोंदणी सुरू! फॉर्म भरताना स्वतःचाच मोबाईल नंबर आणि ईमेल आयडी वापरणे बंधनकारक आहे.
+    </marquee>
+</div>
+
+<div class="hero">
+    <h2>PK Digital Seva Portal मध्ये आपले स्वागत आहे</h2>
+    <p>विद्यार्थी व नागरिकांसाठी ऑनलाईन सेवा (Updated 2026 Rules)</p>
+</div>
+
+<div class="services">
+
+    <!-- Card 1: ITI -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fa-solid fa-user-graduate"></i>
+            <h3>१) ITI प्रवेश २०२६</h3>
+        </div>
+        <button class="open-btn" onclick="toggleBox('iti-box', this)">
+            <span><i class="fa-solid fa-file-invoice"></i> आवश्यक कागदपत्रे पहा</span>
+            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+        </button>
+        <div id="iti-box" class="docs-list">
+            <div class="category-title">OBC / NT / VJNT / SBC साठी:</div>
+            <ul>
+                <li>जातीचा दाखला (Caste Certificate)</li>
+                <li>नॉन क्रीमी लेयर (Non Creamy layer)</li>
+                <li>आधार कार्ड ([Aadhaar Redacted])</li>
+                <li>भारतीय राष्ट्रीयत्वाचे प्रमाणपत्र (Nationality)</li>
+                <li>दहावीचे मार्कशीट (10th Marksheet)</li>
+                <li>शाळा सोडल्याचा दाखला (LC/TC)</li>
+            </ul>
+            <div class="category-title">SC / ST साठी:</div>
+            <ul>
+                <li>जातीचा दाखला, आधार कार्ड, नॅशनॅलिटी, १० वी मार्कशीट, एलसी.</li>
+            </ul>
+            <div class="category-title">Open - EWS साठी:</div>
+            <ul>
+                <li>EWS प्रमाणपत्र, NON-CREMY LAYER, आधार कार्ड, नॅशनॅलिटी, १० वी मार्कशीट, एलसी.</li>
+            </ul>
+            <div class="info-note">
+                <strong>💁 सूचना:</strong> इंटरमीडिएट चित्रकला किंवा स्पोर्ट्स असल्यास ते प्रमाणपत्र सोबत ठेवावे.
+            </div>
+        </div>
+        <!-- कस्टम व्हॉट्सॲप मेसेज -->
+        <a href="https://wa.me/917620691098?text=नमस्कार,%20मला%20ITI%20प्रवेश%20२०२६%20चा%20फॉर्म%20भरायचा%20आहे." target="_blank" class="apply-btn">अर्ज करा</a>
+    </div>
+
+    <!-- Card 2: Scholarship -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fa-solid fa-book-open"></i>
+            <h3>२) शिष्यवृत्ती (Scholarship)</h3>
+        </div>
+        <button class="open-btn" onclick="toggleBox('scholar-box', this)">
+            <span><i class="fa-solid fa-file-invoice"></i> आवश्यक कागदपत्रे पहा</span>
+            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+        </button>
+        <div id="scholar-box" class="docs-list">
+            <ul>
+                <li>आधार कार्ड ([Aadhaar Redacted])</li>
+                <li>डोमिसाईल प्रमाणपत्र (Domicile Certificate)</li>
+                <li>उत्पन्नाचा दाखला (तहसीलदार) (Income)</li>
+                <li>जातीचा दाखला व जात वैधता (लागू असल्यास)</li>
+                <li>मागील वर्षाचे उत्तीर्ण गुणपत्रक (Marksheet)</li>
+                <li>कॉलेज फी पावती व बोनाफाईड सर्टिफिकेट</li>
+                <li>रेशन कार्ड (Ration Card)</li>
+            </ul>
+        </div>
+        <!-- कस्टम व्हॉट्सॲप मेसेज -->
+        <a href="https://wa.me/917620691098?text=नमस्कार,%20मला%20शिष्यवृत्ती%20(Scholarship)%20चा%20फॉर्म%20भरायचा%20आहे." target="_blank" class="apply-btn">अर्ज करा</a>
+    </div>
+
+    <!-- Card 3: Swadhar -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fa-solid fa-house-user"></i>
+            <h3>३) स्वाधार योजना (Swadhar)</h3>
+        </div>
+        <button class="open-btn" onclick="toggleBox('swadhar-box', this)">
+            <span><i class="fa-solid fa-file-invoice"></i> आवश्यक कागदपत्रे पहा</span>
+            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+        </button>
+        <div id="swadhar-box" class="docs-list">
+            <ul>
+                <li>जातीचा दाखला व रहिवासी पुरावा</li>
+                <li>आधार कार्ड प्रत व बँक पासबुक फोटो</li>
+                <li>तहसीलदार उत्पन्नाचा दाखला</li>
+                <li>दहावी / बारावी / पदवी मार्कशीट</li>
+                <li>महाविद्यालयाचे बोनाफाईड व उपस्थिती प्रमाणपत्र</li>
+                <li>वसतिगृहात प्रवेश न घेतल्याचे शपथपत्र</li>
+                <li>भाडे करारनामा / खाजगी हॉस्टेल पुरावा</li>
+            </ul>
+        </div>
+        <!-- कस्टम व्हॉट्सॲप मेसेज -->
+        <a href="https://wa.me/917620691098?text=नमस्कार,%20मला%20स्वाधार%20योजनेचा%20फॉर्म%20भरायचा%20आहे." target="_blank" class="apply-btn">अर्ज करा</a>
+    </div>
+
+    <!-- Card 4: Railway -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fa-solid fa-train"></i>
+            <h3>४) रेल्वे भरती (Railway)</h3>
+        </div>
+        <button class="open-btn" onclick="toggleBox('railway-box', this)">
+            <span><i class="fa-solid fa-file-invoice"></i> आवश्यक कागदपत्रे पहा</span>
+            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+        </button>
+        <div id="railway-box" class="docs-list">
+            <ul>
+                <li>आधार कार्ड ([Aadhaar Redacted])</li>
+                <li>१० वी मार्कशीट आणि बोर्ड सर्टिफिकेट</li>
+                <li>ITI उत्तीर्ण मार्कशीट व NTC सर्टिफिकेट</li>
+                <li>जातीचा दाखला (Central Format मध्ये)</li>
+                <li>नवीन नॉन-क्रीमी लेयर (OBC साठी)</li>
+                <li>पासपोर्ट फोटो (White Background) व सही</li>
+            </ul>
+        </div>
+        <!-- कस्टम व्हॉट्सॲप मेसेज -->
+        <a href="https://wa.me/917620691098?text=नमस्कार,%20मला%20रेल्वे%20भरतीचा%20फॉर्म%20भरायचा%20आहे." target="_blank" class="apply-btn">अर्ज करा</a>
+    </div>
+
+    <!-- Card 5: SSC -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fa-solid fa-building-columns"></i>
+            <h3>५) एसएससी परीक्षा (SSC)</h3>
+        </div>
+        <button class="open-btn" onclick="toggleBox('ssc-box', this)">
+            <span><i class="fa-solid fa-file-invoice"></i> आवश्यक कागदपत्रे पहा</span>
+            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+        </button>
+        <div id="ssc-box" class="docs-list">
+            <ul>
+                <li>आधार कार्ड किंवा सरकारी ओळखपत्र</li>
+                <li>१० वी / १२ वी / पदवी मार्कशीट (पात्रतेनुसार)</li>
+                <li>जातीचा दाखला व EWS असल्यास चालू वर्षाचे</li>
+                <li>लाइव्ह फोटो कॅप्चरिंग (वेबकॅम द्वारे स्पष्ट फोटो)</li>
+                <li>उमेदवाराची स्वाक्षरी (Signature)</li>
+                <li>सक्रिय मोबाईल नंबर व ईमेल आयडी</li>
+            </ul>
+        </div>
+        <!-- कस्टम व्हॉट्सॲप मेसेज -->
+        <a href="https://wa.me/917620691098?text=नमस्कार,%20मला%20एसएससी%20(SSC)%20परीक्षेचा%20फॉर्म%20भरायचा%20आहे." target="_blank" class="apply-btn">अर्ज करा</a>
+    </div>
+
+</div>
+
+<div class="contact">
+    <h2>संपर्क करा</h2>
+    <p>📍 <a href=https://maps.app.goo.gl/qU9S5JagqqCrmyTk6?g_st=ac" target="_blank">PK Digital Seva PortalMaharashtra</a></p>
+    <p>📞 <a href="tel:+917620691098">+91 7620691098</a> | <a href="tel:+919119533141">+91 9119533141</a></p>
+</div>
+
+<footer>
+    © 2026 PK Digital Seva Portal. All Rights Reserved.
+</footer>
+
+<a class="whatsapp" href="https://wa.me/917620691098" target="_blank">
+    <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i> WhatsApp
+</a>
+
+<script>
+// एकाच वेळी एकच यादी उघडणारे एकदम स्मार्ट लॉजिक
+function toggleBox(boxId, btnElement) {
+    var selectedBox = document.getElementById(boxId);
+    var isOpen = selectedBox.classList.contains('active');
+    
+    // १. आधी इतर सर्व उघडे असलेले बॉक्स बंद करा
+    var allBoxes = document.querySelectorAll('.docs-list');
+    for (var i = 0; i < allBoxes.length; i++) {
+        allBoxes[i].classList.remove('active');
+    }
+    
+    var allBtns = document.querySelectorAll('.open-btn');
+    for (var j = 0; j < allBtns.length; j++) {
+        allBtns[j].classList.remove('active');
+    }
+    
+    // २. जर क्लिक केलेला बॉक्स आधी बंद असेल, तरच तो उघडा
+    if (!isOpen) {
+        selectedBox.classList.add('active');
+        btnElement.classList.add('active');
+    }
+}
+</script>
+
+</body>
+</html>
